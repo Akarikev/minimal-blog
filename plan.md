@@ -10,7 +10,7 @@ A minimal, beautiful blog built with **Next.js (App Router) + shadcn/ui**, power
 - lucide-react icons (comes with shadcn)
 
 ## Free API choice
-**JSONPlaceholder** `/posts` returns 100 rich posts with `id`, `title`, `body`, `userId`. Free, no key, no rate limit. We treat `userId` as an "author" and fake-fetch 1 author per user via `/users/:id`.
+**Hacker News Firebase API** (`https://hacker-news.firebaseio.com/v0`) — public, no auth, no rate limit, full CORS. We fetch the `/topstories` id list and hydrate the first 30 with `Promise.all`, plus the top 8 comments for each detail page.
 
 ## Routes (App Router)
 - `/` — index: featured post + responsive 2-col grid of all posts, client-side search bar (shadcn `Input`)

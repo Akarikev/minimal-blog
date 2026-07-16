@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "minimal/blog — a quiet corner of the internet",
+  title: "minimal/blog — what's on Hacker News right now",
   description:
-    "A minimal, beautiful blog built with Next.js and shadcn/ui, powered by a free public API.",
+    "A minimal, beautiful blog built with Next.js and shadcn/ui, powered by the public Hacker News API.",
 };
 
 export default function RootLayout({
