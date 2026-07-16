@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowBigUp, MessageSquare, ExternalLink, CornerDownRight } from "lucide-react";
+import { ArrowLeft, ArrowUp, MessageSquare, ExternalLink, CornerDownRight } from "lucide-react";
 import { getStory, getComments } from "@/lib/api";
 import { authorGradient, initials, relativeTime, domain } from "@/lib/colors";
 import { SiteHeader } from "@/components/site-header";
@@ -38,19 +38,21 @@ export default async function StoryPage({
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10 sm:py-16">
         <Button asChild variant="ghost" size="sm" className="mb-8 -ml-2 gap-1.5 text-muted-foreground">
           <Link href="/">
-            <ArrowLeft className="h-4 w-4" /> All stories
+            <ArrowLeft className="h-4 w-4" strokeWidth={2.25} /> All stories
           </Link>
         </Button>
 
         <article className="space-y-8">
           <header className="space-y-5">
             <div className="flex items-center gap-3">
-              <Badge variant="secondary" className="font-mono">
+              <Badge variant="secondary" className="font-mono tabular-nums">
                 #{story.id}
               </Badge>
-              <span className="text-xs text-muted-foreground">{relativeTime(story.time)}</span>
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                {relativeTime(story.time)}
+              </span>
             </div>
-            <h1 className="text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            <h1 className="font-serif text-balance text-3xl font-normal leading-[1.1] tracking-tight sm:text-4xl md:text-5xl">
               {story.title}
             </h1>
             {host && (
@@ -60,7 +62,7 @@ export default async function StoryPage({
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
               >
-                {host} <ExternalLink className="h-3.5 w-3.5" />
+                {host} <ExternalLink className="h-3.5 w-3.5" strokeWidth={2.25} />
               </a>
             )}
           </header>
@@ -74,15 +76,18 @@ export default async function StoryPage({
               </span>
               <div className="text-sm">
                 <p className="font-medium leading-none">@{story.by}</p>
-                <p className="mt-1 text-muted-foreground">submitted {relativeTime(story.time)}</p>
+                <p className="mt-1 text-muted-foreground">
+                  submitted{" "}
+                  <span className="font-mono tabular-nums">{relativeTime(story.time)}</span>
+                </p>
               </div>
             </div>
             <div className="flex items-center gap-4 text-xs text-muted-foreground">
-              <span className="inline-flex items-center gap-1">
-                <ArrowBigUp className="h-3.5 w-3.5" /> {story.score} points
+              <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                <ArrowUp className="h-3 w-3" strokeWidth={2.25} /> {story.score} points
               </span>
-              <span className="inline-flex items-center gap-1">
-                <MessageSquare className="h-3.5 w-3.5" /> {story.descendants ?? 0} comments
+              <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                <MessageSquare className="h-3 w-3" strokeWidth={2.25} /> {story.descendants ?? 0} comments
               </span>
             </div>
           </div>
@@ -90,7 +95,7 @@ export default async function StoryPage({
           {story.url && (
             <Button asChild variant="outline" className="w-full sm:w-auto">
               <a href={story.url} target="_blank" rel="noreferrer">
-                Open original article <ExternalLink className="h-4 w-4" />
+                Open original article <ExternalLink className="h-4 w-4" strokeWidth={2.25} />
               </a>
             </Button>
           )}
@@ -99,7 +104,7 @@ export default async function StoryPage({
 
           {/* Top comments preview */}
           <section className="space-y-5">
-            <h2 className="text-sm font-medium uppercase tracking-wider text-muted-foreground">
+            <h2 className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Top comments
             </h2>
             {comments.length === 0 ? (
@@ -111,10 +116,10 @@ export default async function StoryPage({
                 {comments.map((c) => (
                   <li
                     key={c.id}
-                    className="rounded-xl border border-border/60 bg-card/40 p-4 space-y-2"
+                    className="space-y-2 rounded-xl border border-border/60 bg-card/40 p-4"
                   >
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <CornerDownRight className="h-3 w-3" />
+                      <CornerDownRight className="h-3 w-3" strokeWidth={2.25} />
                       <span
                         className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-semibold text-white ${authorGradient(c.by ?? "anon")}`}
                       >
@@ -122,7 +127,7 @@ export default async function StoryPage({
                       </span>
                       <span>@{c.by ?? "anonymous"}</span>
                       <span aria-hidden>·</span>
-                      <span>{relativeTime(c.time)}</span>
+                      <span className="font-mono tabular-nums">{relativeTime(c.time)}</span>
                     </div>
                     <p
                       className="text-sm leading-relaxed text-foreground/90"
@@ -138,7 +143,8 @@ export default async function StoryPage({
                 target="_blank"
                 rel="noreferrer"
               >
-                See all {story.descendants ?? 0} comments on HN →
+                See all <span className="font-mono tabular-nums">{story.descendants ?? 0}</span>{" "}
+                comments on HN →
               </a>
             </Button>
           </section>
@@ -149,7 +155,9 @@ export default async function StoryPage({
             <Button asChild variant="outline" size="sm">
               <Link href="/">← Back home</Link>
             </Button>
-            <span className="text-xs text-muted-foreground">story #{story.id}</span>
+            <span className="font-mono text-xs tabular-nums text-muted-foreground">
+              story #{story.id}
+            </span>
           </div>
         </article>
       </main>
