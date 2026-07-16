@@ -6,7 +6,7 @@ export default function Loading() {
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-foreground/40" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-foreground/70" />
         </span>
-        Loading posts…
+        Loading stories…
       </div>
     </main>
   );
